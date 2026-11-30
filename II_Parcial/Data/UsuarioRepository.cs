@@ -1,14 +1,11 @@
-﻿using System;
-using System.Data.SqlClient;
+﻿using System.Data.SqlClient;
 
 namespace II_Parcial.Data
 {
     public class UsuarioRepository
     {
+        private string conexionString = ConexionDb.Cadena;
 
-        private string conexionString = "Server=localhost;Database=SistemaReparacionesDB;Trusted_Connection=True;";
-
-        // AGREGAR
         public void Insertar(string nombre, string correo, string telefono)
         {
             using (SqlConnection conn = new SqlConnection(conexionString))
@@ -23,7 +20,6 @@ namespace II_Parcial.Data
             }
         }
 
-        // MODIFICAR
         public void Actualizar(int id, string nombre, string correo, string telefono)
         {
             using (SqlConnection conn = new SqlConnection(conexionString))
@@ -39,7 +35,6 @@ namespace II_Parcial.Data
             }
         }
 
-        // BORRAR
         public void Eliminar(int id)
         {
             using (SqlConnection conn = new SqlConnection(conexionString))
